@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kuis UTS Farmakologi Veteriner</title>
+<meta name="claude:search" content="Kuis latihan UTS Farmakologi Veteriner berisi 50 soal dalam bahasa Indonesia: sedatif-hipnotik, anestesi lokal, anestesi umum, vitamin, histamin dan antihistamin, serta feed additive. Satu soal per layar dengan pembahasan langsung, bar progres, dan hasil per topik. Tampilan bersih bergaya aplikasi belajar, mode terang dan gelap.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#eef2f8;--card:#fff;--ink:#11244a;--mut:#5a6b8a;--ac:#2457f5;--acs:#e4ebff;--ok:#0b8a5e;--okb:#dff7ec;--no:#d6404a;--nob:#fde8ea;--bd:#d9e1ef;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1424;--card:#141f36;--ink:#e8eefc;--mut:#93a3c4;--ac:#6b8cff;--acs:#1b2a4d;--ok:#3ddc9b;--okb:#0f3328;--no:#ff7b84;--nob:#3a1a20;--bd:#263556}}
+:root[data-theme="dark"]{--bg:#0c1424;--card:#141f36;--ink:#e8eefc;--mut:#93a3c4;--ac:#6b8cff;--acs:#1b2a4d;--ok:#3ddc9b;--okb:#0f3328;--no:#ff7b84;--nob:#3a1a20;--bd:#263556}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 70px}
+h1{font-size:clamp(2rem,6vw,3rem);line-height:1.08;letter-spacing:-.03em;font-weight:800;margin:0 0 14px}
+h2{font-size:1.05rem;font-weight:800;margin:34px 0 12px}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:center}
+.hero p{color:var(--mut);margin:0;max-width:44ch}
+.hero svg{width:100%;height:auto}
+@media (max-width:620px){.hero{grid-template-columns:1fr}}
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.tp{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;border:1.5px solid var(--bd);background:var(--card);color:var(--ink);border-radius:14px;padding:14px 16px;font:600 .95rem inherit;font-family:inherit;cursor:pointer;transition:border-color .15s,background .15s}
+.tp small{color:var(--mut);font-weight:600}
+.tp[aria-pressed=true]{border-color:var(--ac);background:var(--acs)}
+.btn{border:0;background:var(--ac);color:#fff;border-radius:14px;padding:13px 24px;font:800 1rem inherit;font-family:inherit;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}.btn.ghost{background:transparent;color:var(--ac);border:1.5px solid var(--ac)}
+.btn.big{margin-top:24px;width:100%;padding:16px}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--mut);font-weight:600;font-size:.9rem}
+.top button{background:none;border:0;color:var(--mut);font:inherit;cursor:pointer;padding:4px 0}
+.track{display:flex;gap:2px;margin:12px 0 22px}
+.track i{flex:1;height:8px;border-radius:3px;background:var(--bd)}
+.track i.ok{background:var(--ok)}.track i.bad{background:var(--no)}.track i.cur{background:var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:24px 22px}
+.tag{display:inline-block;background:var(--acs);color:var(--ac);border-radius:99px;padding:2px 12px;font-weight:800;font-size:.8rem;margin-bottom:12px}
+.q{font-size:1.2rem;font-weight:800;line-height:1.4;letter-spacing:-.01em;margin:0 0 6px}
+.hint{color:var(--mut);font-size:.85rem;margin:0 0 14px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;border:1.5px solid var(--bd);background:transparent;color:var(--ink);border-radius:14px;padding:13px 15px;margin:9px 0;font:inherit;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover:not([disabled]){border-color:var(--ac)}
+.opt b{flex:none;width:1.8em;height:1.8em;border-radius:8px;background:var(--acs);color:var(--ac);display:grid;place-items:center;font-size:.85rem}
+.opt.on{border-color:var(--ac);background:var(--acs)}
+.opt.ok{border-color:var(--ok);background:var(--okb)}.opt.ok b{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--no);background:var(--nob)}.opt.bad b{background:var(--no);color:#fff}
+.opt.miss{border-style:dashed;border-color:var(--ok)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:16px;padding:14px 16px;border-radius:14px;font-size:.93rem}
+.fb.ok{background:var(--okb)}.fb.bad{background:var(--nob)}.fb strong{display:block;margin-bottom:2px}
+.res{text-align:center}
+.ring{width:170px;height:170px;margin:6px auto 4px;position:relative}
+.ring svg{transform:rotate(-90deg)}.ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:2.4rem;font-weight:800;letter-spacing:-.03em}
+.bars{text-align:left;margin:22px 0}
+.bar{display:grid;grid-template-columns:130px 1fr 44px;gap:10px;align-items:center;font-size:.88rem;font-weight:600;margin:9px 0}
+.bar div{height:9px;background:var(--bd);border-radius:9px;overflow:hidden}.bar div i{display:block;height:100%;background:var(--ac);border-radius:9px}
+.bar span:last-child{text-align:right;color:var(--mut)}
+.wr{text-align:left;border-top:1px solid var(--bd);padding:12px 0;font-size:.92rem}.wr small{color:var(--ok);font-weight:600;display:block}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+.note{color:var(--mut);font-size:.82rem;margin-top:30px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<script>
+var C={S:"Sedatif-Hipnotik",L:"Anestesi Lokal",U:"Anestesi Umum",V:"Vitamin",H:"Histamin",F:"Feed Additive"};
+function q(c,t,x,o,a,e){return{c:c,t:t,x:x,o:t=="t"?["Benar","Salah"]:o,a:[].concat(a),e:e}}
+var Q=[
+q("S","s","Peningkatan dosis benzodiazepin menimbulkan depresi SSP bertingkat dengan urutan…",["Stupor, hipnotik, sedatif","Hipnotik, stupor, sedatif","Sedatif, hipnotik, stupor","Sedatif, stupor, hipnotik"],2,"Makin tinggi dosis, makin dalam depresi SSP. Kunci UTS."),
+q("S","s","Pada dosis terapi, sedatif menimbulkan semua efek berikut, kecuali…",["Menekan respons terhadap rangsangan emosi","Mengurangi aktivitas","Menyebabkan kantuk","Menenangkan"],2,"Kunci UTS: kantuk bukan efek sedatif dosis terapi."),
+q("S","s","Efek relaksasi otot pada dosis non-sedatif ditimbulkan oleh…",["Pentobarbital","Fenobarbital","Klorazepam","Glutetamid"],2,"Kunci UTS."),
+q("S","s","Hipnotik sedatif yang tidak dianjurkan karena keracunan akutnya sulit diatasi adalah…",["Glutetamid","Klorazepam","Diazepam","Fenobarbital"],0,"Kunci UTS."),
+q("S","t","Fenobarbital memiliki kurva dosis-efek curam, sehingga dosis koma hanya sedikit di atas dosis sedasi.",null,0,"Batas keamanannya sempit."),
+q("S","m","Pilih semua yang termasuk golongan benzodiazepin…",["Diazepam","Klorazepam","Pentobarbital","Glutetamid"],[0,1],"Pentobarbital barbiturat; glutetamid hipnotik non-barbiturat."),
+q("S","s","Fenobarbital menginduksi enzim hati. Efeknya pada obat antikoagulan…",["Efek meningkat","Efek menurun","Tidak berubah","Terjadi sinergisme"],1,"Biotransformasi naik sehingga efek obat memendek."),
+q("S","s","Dosis sedatif-hipnotik pada bayi diturunkan karena…",["Enzim hati belum lengkap, metabolisme lambat","Ikatan protein plasma rendah","Ginjal terlalu aktif","Absorpsi lebih cepat"],0,"Risiko overdosis dan keracunan."),
+q("L","s","Untuk memperpanjang efek anestesi lokal, dikombinasikan dengan obat golongan…",["Kolinergik","Adrenergik","Antihistamin","Sedatif"],1,"Vasokonstriksi memperlambat penyerapan anestetik. Kunci UTS."),
+q("L","s","Anestesi lokal yang memiliki efek vasokonstriksi adalah…",["Novokain","Kloroprokain","Tetrakain","Kokain"],3,"Kunci UTS."),
+q("L","s","Prototipe anestesi lokal golongan ester adalah…",["Novokain","Lidokain","Mepivakain","Bupivakain"],0,"Lidokain, mepivakain, bupivakain golongan amida."),
+q("L","m","Pilih semua anestesi lokal golongan ester…",["Kloroprokain","Novokain","Lidokain","Mepivakain"],[0,1],"Lidokain dan mepivakain golongan amida."),
+q("L","m","Anestesi lokal yang dimetabolisme di hepar dan plasma darah…",["Tetrakain","Etoform","Mepivakain","Lidokain"],[0,1],"Kunci UTS: mepivakain ditandai salah."),
+q("L","m","Anestetik dalam larutan berupa asam organik lemah…",["Pentobarbiton","Metoheksiton","Ketamin","Halotan"],[0,1],"Kunci UTS."),
+q("L","s","Epinefrin 1:100.000 ditambahkan pada anestesi lokal terutama untuk…",["Mempercepat metabolisme","Vasokonstriksi sehingga kerja anestetik lebih lama","Menurunkan tekanan darah","Meningkatkan sekresi"],1,"Alfa-agonis menyempitkan pembuluh darah lokal."),
+q("L","t","Extracaine dan Ottocaine adalah sediaan kombinasi lidokain dengan adrenalin.",null,0,"Dipakai sebagai anestesi lokal."),
+q("L","t","Novokain adalah anestesi lokal golongan amida.",null,1,"Novokain golongan ester."),
+q("U","m","Pilih semua anestesi golongan disosiasi…",["Ketamin","Tiletamin","Halotan","Pentobarbiton"],[0,1],"Kunci UTS."),
+q("U","m","Karakteristik halotan…",["Induksi dan recovery cepat","Tidak merangsang mukosa","Indeks anestesi lebar","Mudah meledak"],[0,1],"Kunci UTS: indeks anestesi lebar ditandai salah."),
+q("U","t","Eter dapat menimbulkan relaksasi otot rangka.",null,0,"Kunci UTS."),
+q("U","t","Ketamin dikontraindikasikan pada pemberian intramuskuler.",null,1,"Kunci UTS: pernyataan salah."),
+q("U","s","Anestesi inhalasi bersifat…",["Lipofil","Hidrofil","Terionisasi penuh","Terikat protein seluruhnya"],0,"Larut di lapisan lemak membran sel."),
+q("U","s","Atropin dipakai sebagai premedikasi anestesi umum untuk…",["Menaikkan tekanan darah","Menurunkan salivasi dan sekresi napas","Menimbulkan miosis","Memperkuat relaksasi"],1,"Efek antikolinergik."),
+q("U","s","Ketamin termasuk anestesi umum golongan…",["Inhalasi gas","Barbiturat","Disosiasi","Neuroleptik"],2,"Kunci UTS."),
+q("U","s","Indeks anestesi halotan tergolong…",["Lebar","Sempit","Tak terbatas","Tidak berlaku"],1,"Dosis anestesi dekat dosis toksik."),
+q("V","s","Bentuk aktif vitamin D3 yang memiliki aksi terapeutik adalah…",["25-hidroksikolekalsiferol","1,25-dihidroksikolekalsiferol","Ergokalsiferol","Kolekalsiferol"],1,"Kunci UTS."),
+q("V","s","Penyakit beri-beri terjadi akibat defisiensi…",["Tiamin","Riboflavin","Piridoksin","Kobalamin"],0,"Tiamin = vitamin B1."),
+q("V","s","Vitamin yang menjadi kofaktor reaksi hidroksilasi dan amidasi dalam metabolisme…",["Vitamin A","Asam askorbat","Vitamin E","Biotin"],1,"Kunci UTS."),
+q("V","s","Aksi farmakologis vitamin K adalah…",["Kofaktor enzim mikrosomal","Antioksidan membran","Pengatur kalsium","Prekursor hormon"],0,"Kunci UTS."),
+q("V","s","Gejala three D’s muncul pada defisiensi…",["Tiamin","Asam askorbat","Asam nikotinat","Vitamin K"],2,"Dermatitis, diare, demensia (pellagra)."),
+q("V","t","Gejala three D’s terdiri dari dermatitis, diare, dan demensia.",null,0,"Ciri defisiensi asam nikotinat."),
+q("V","s","Vitamin C dicampur dengan penisilin G dalam satu larutan merupakan contoh…",["Sinergisme","Inkompatibilitas farmaseutik","Induksi enzim","Antagonisme reseptor"],1,"Terjadi di luar tubuh."),
+q("V","s","Vitamin K berperan penting dalam…",["Pembekuan darah","Penglihatan","Kontraksi otot","Pembentukan urin"],0,"Sintesis faktor pembekuan."),
+q("H","s","Vasodilatasi dan flushing merupakan efek histamin pada reseptor…",["H1","H2","H3","H4"],1,"Kunci UTS."),
+q("H","s","Pengaruh histamin pada sel tergantung pada…",["Kepekaan sel","Permeabilitas sel","Ukuran sel","Jumlah nukleus"],1,"Kunci UTS."),
+q("H","m","Pilih semua antihistamin generasi kedua…",["Loratadin","Astemizol","Terfenadin","Difenhidramin"],[0,1,2],"Difenhidramin generasi pertama."),
+q("H","s","Antihistamin yang merupakan metabolit karboksilat terfenadin…",["Feksofenadin","Antazolin","Loratadin","Astemizol"],0,"Kunci UTS."),
+q("H","s","Antihistamin yang menghambat reseptor muskarinik M1 dan M3 serta lebih kuat dari loratadin pada H1…",["Antazolin","DCL (desloratadin)","Feksofenadin","Terfenadin"],1,"Kunci UTS."),
+q("H","t","Histamin menyebabkan bronkokonstriksi dan dilawan adrenalin lewat reseptor beta (antagonisme fisiologis).",null,0,"Organ sama, reseptor berbeda."),
+q("H","s","Antihistamin menahan efek histamin dengan menduduki reseptor yang sama. Ini disebut antagonisme…",["Fisiologis","Pada reseptor (kompetitif)","Kimiawi","Farmaseutik"],1,"Tempat ikatan agonis diduduki."),
+q("H","s","Obat pilihan untuk syok anafilaksis adalah…",["Atropin","Epinefrin","Propranolol","Fenoksibenzamin"],1,"Cepat mengembalikan tekanan darah."),
+q("H","t","Difenhidramin tergolong antihistamin generasi kedua.",null,1,"Termasuk generasi pertama."),
+q("F","s","Regulasi pakan tambahan berisi bahan penambah berat badan diatur dalam…",["UU RI No. 14 Tahun 2009","UU RI No. 41 Tahun 2014","Permentan No. 14 Tahun 2017","UU RI No. 8 Tahun 1999"],1,"Kunci UTS."),
+q("F","s","Imbuhan bahan pakan tanpa zat gizi untuk tujuan tertentu disebut…",["Feed additive","Premiks gizi","Konsentrat","Hijauan"],0,"Kunci UTS."),
+q("F","s","Larangan antibiotic growth promotor (AGP) diatur dalam…",["UU No. 41 Tahun 2014","Permentan No. 14 Tahun 2017","UU No. 14 Tahun 2009","UU No. 8 Tahun 1999"],1,"Kunci UTS."),
+q("F","s","Bahan bioaktif dari ekstrak tanaman (fitofarmaka) disebut…",["Fitogenik","Sinbiotik","Prebiotik","Enzim"],0,"Kunci UTS."),
+q("F","s","Gabungan probiotik dan prebiotik yang bekerja sinergis disebut…",["Sinbiotik","Fitogenik","Imbuhan","Antibiotik"],0,"Kunci UTS."),
+q("F","s","Probiotik adalah…",["Mikroba hidup yang bermanfaat bagi inang","Serat yang tidak dicerna","Antibiotik pemacu tumbuh","Ekstrak tanaman"],0,"Prebiotik adalah substrat yang menstimulasi mikroba baik. Cek definisi pada slide dosen."),
+q("F","t","Penggunaan AGP pada pakan ternak dilarang di Indonesia berdasarkan Permentan No. 14 Tahun 2017.",null,0,"Kunci UTS."),
+q("F","s","Salah satu risiko penggunaan antibiotik berlebihan pada pakan adalah…",["Resistensi bakteri","Peningkatan prebiotik alami","Penurunan kebutuhan vitamin","Kenaikan imunitas permanen"],0,"Alasan utama pelarangan AGP.")
+];
+var $=function(i){return document.getElementById(i)},app=$("app"),L=[],i=0,R={},sel=[],done=false,topic="ALL";
+var CURVE='<svg viewBox="0 0 220 150" aria-hidden="true"><g fill="none" stroke-width="2"><line x1="12" y1="42" x2="210" y2="42" stroke="#d6404a" stroke-dasharray="5 4"/><line x1="12" y1="96" x2="210" y2="96" stroke="#0b8a5e" stroke-dasharray="5 4"/><path d="M12 138C70 138 78 120 100 98S140 48 210 44" stroke="#2457f5" stroke-width="4" stroke-linecap="round"/></g><g font-size="11" font-weight="700" fill="currentColor" opacity=".7"><text x="14" y="36">MTC</text><text x="14" y="90">MEC</text></g></svg>';
+function home(){
+ var n={};Q.forEach(function(x){n[x.c]=(n[x.c]||0)+1});
+ var t=[["ALL","Semua topik",Q.length]].concat(Object.keys(C).map(function(k){return[k,C[k],n[k]]}));
+ app.innerHTML='<section class="hero"><div><h1>Kuis UTS Farmakologi Veteriner</h1><p>50 soal dari topik UTS dosen. Jawab satu per satu, setiap jawaban langsung dibahas.</p></div>'+CURVE+'</section><h2>Pilih topik</h2><div class="topics">'+t.map(function(x){return'<button class="tp" data-k="'+x[0]+'" aria-pressed="'+(x[0]==topic)+'">'+x[1]+'<small>'+x[2]+' soal</small></button>'}).join("")+'</div><button class="btn big" id="go">Mulai kuis</button><p class="note">Soal bertanda Kunci UTS bersumber dari PDF review UTS. Soal lain bersifat pendalaman, cocokkan dengan slide dosen.</p>';
+ Array.prototype.forEach.call(document.querySelectorAll(".tp"),function(b){b.onclick=function(){topic=b.getAttribute("data-k");home()}});
+ $("go").onclick=function(){begin(Q.map(function(x,k){return k}).filter(function(k){return topic=="ALL"||Q[k].c==topic}))}}
+function begin(ids){L=ids;i=0;R={};sel=[];done=false;show();window.scrollTo(0,0)}
+function show(){
+ var x=Q[L[i]],m=x.t=="m";
+ var tr=L.map(function(id,k){return'<i class="'+(R[id]===true?"ok":R[id]===false?"bad":k==i?"cur":"")+'"></i>'}).join("");
+ var o=x.o.map(function(t,j){var c="",on=sel.indexOf(j)>-1,ok=x.a.indexOf(j)>-1;
+  if(done){c=ok?(on||!m?"ok":"miss"):(on?"bad":"")}else if(on)c="on";
+  return'<button class="opt '+c+'" '+(done?"disabled":"")+' data-j="'+j+'"><b>'+"ABCD"[j]+'</b><span>'+t+'</span></button>'}).join("");
+ var fb="";if(done){var ok=R[L[i]];fb='<div class="fb '+(ok?"ok":"bad")+'"><strong>'+(ok?"Benar":"Belum tepat")+'</strong>'+(ok?"":"Jawaban benar: "+x.a.map(function(j){return x.o[j]}).join(", ")+". ")+x.e+'</div>'}
+ app.innerHTML='<div class="top"><button id="ex">Keluar</button><span>'+(i+1)+' dari '+L.length+'</span></div><div class="track">'+tr+'</div><div class="card"><span class="tag">'+C[x.c]+'</span><p class="q">'+x.x+'</p>'+(m?'<p class="hint">Pilih semua jawaban yang benar.</p>':'<p class="hint">&nbsp;</p>')+o+fb+'</div><div class="row">'+(done?'<button class="btn" id="nx">'+(i<L.length-1?"Soal berikutnya":"Lihat hasil")+'</button>':(m?'<button class="btn" id="ck"'+(sel.length?"":" disabled")+'>Periksa jawaban</button>':""))+'</div>';
+ $("ex").onclick=home;
+ Array.prototype.forEach.call(document.querySelectorAll(".opt"),function(b){b.onclick=function(){if(done)return;var j=+b.getAttribute("data-j");if(m){var p=sel.indexOf(j);p>-1?sel.splice(p,1):sel.push(j);show()}else{sel=[j];check()}}});
+ if($("ck"))$("ck").onclick=check;
+ if($("nx"))$("nx").onclick=function(){if(i<L.length-1){i++;sel=[];done=false;show();window.scrollTo(0,0)}else result()}}
+function check(){var x=Q[L[i]];R[L[i]]=sel.length==x.a.length&&sel.every(function(j){return x.a.indexOf(j)>-1});done=true;show()}
+function result(){
+ var ok=L.filter(function(id){return R[id]}).length,p=Math.round(ok/L.length*100),w=L.filter(function(id){return !R[id]}),cs={};
+ L.forEach(function(id){var c=Q[id].c;cs[c]=cs[c]||[0,0];cs[c][1]++;if(R[id])cs[c][0]++});
+ var msg=p>=85?"Sangat siap. Pertahankan dan ulangi soal yang salah.":p>=65?"Sudah baik. Perkuat topik yang skornya masih rendah.":"Masih perlu diulang. Mulai dari topik dengan skor terendah.";
+ var circ=2*Math.PI*52;
+ app.innerHTML='<div class="card res"><h1 style="font-size:1.6rem">'+msg+'</h1><div class="ring"><svg width="170" height="170" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--bd)" stroke-width="10"/><circle cx="60" cy="60" r="52" fill="none" stroke="var(--ac)" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+circ+'" stroke-dashoffset="'+circ*(1-p/100)+'"/></svg><span>'+p+'%</span></div><p class="hint">'+ok+' dari '+L.length+' soal benar</p><div class="bars">'+Object.keys(cs).map(function(c){var v=cs[c];return'<div class="bar"><span>'+C[c]+'</span><div><i style="width:'+v[0]/v[1]*100+'%"></i></div><span>'+v[0]+'/'+v[1]+'</span></div>'}).join("")+'</div>'+
+ (w.length?'<h2 style="text-align:left">Perlu diulang ('+w.length+')</h2>'+w.map(function(id){var x=Q[id];return'<div class="wr">'+x.x+'<small>'+x.a.map(function(j){return x.o[j]}).join(", ")+'</small></div>'}).join(""):"")+
+ '<div class="row">'+(w.length?'<button class="btn" id="rw">Ulangi soal yang salah</button>':"")+'<button class="btn ghost" id="hm">Kembali ke topik</button></div></div>';
+ if($("rw"))$("rw").onclick=function(){begin(w)};$("hm").onclick=home;window.scrollTo(0,0)}
+home();
+</script>
+</body>
+</html>
